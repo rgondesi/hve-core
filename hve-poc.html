@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is HVE? — Hyper Velocity Engineering</title>
+  <style>
+    :root {
+      --accent: #0078d4;
+      --accent-light: #e6f3fc;
+      --accent-dark: #005a9e;
+      --green: #107c10;
+      --green-light: #dff6dd;
+      --orange: #d83b01;
+      --orange-light: #fff4ce;
+      --purple: #5c2d91;
+      --purple-light: #f3ecf8;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #e1e4e8;
+      --text: #1b1f23;
+      --muted: #6a737d;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0078d4 0%, #005a9e 60%, #003d73 100%);
+      color: white;
+      padding: 60px 24px 50px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; margin-bottom: 12px; }
+    .hero p { font-size: 1.15rem; opacity: 0.88; max-width: 600px; margin: 0 auto 28px; }
+    .hero .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: opacity .2s, transform .1s;
+    }
+    .btn:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-white { background: white; color: var(--accent-dark); }
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,.6); }
+
+    /* ── Nav tabs ── */
+    .tabs {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      background: white;
+      border-bottom: 2px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .tab {
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      transition: color .2s, border-color .2s;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab:hover:not(.active) { color: var(--text); }
+
+    /* ── Content panels ── */
+    .panel { display: none; max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+    .panel.active { display: block; }
+
+    /* ── Section headers ── */
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+    .section-sub  { color: var(--muted); font-size: 1rem; margin-bottom: 32px; }
+
+    /* ── Cards ── */
+    .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: box-shadow .2s, transform .15s;
+    }
+    .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.10); transform: translateY(-2px); }
+    .card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .card p  { font-size: .9rem; color: var(--muted); }
+
+    /* ── Phase pipeline ── */
+    .pipeline {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      overflow-x: auto;
+      margin: 32px 0;
+    }
+    .phase {
+      flex: 1;
+      min-width: 160px;
+      padding: 20px 16px;
+      text-align: center;
+      border-radius: 0;
+      cursor: pointer;
+      transition: filter .2s;
+      position: relative;
+    }
+    .phase:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .phase:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+    .phase:hover { filter: brightness(.94); }
+    .phase .phase-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .phase .phase-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .8px; font-weight: 700; opacity: .7; }
+    .phase .phase-name  { font-size: 1rem; font-weight: 700; margin: 4px 0; }
+    .phase .phase-desc  { font-size: .8rem; opacity: .8; }
+    .phase-arrow {
+      display: flex; align-items: center; color: var(--muted); font-size: 1.4rem; padding: 0 4px;
+    }
+
+    .phase-research  { background: #e6f3fc; color: #004578; }
+    .phase-plan      { background: #dff6dd; color: #003a00; }
+    .phase-implement { background: #fff4ce; color: #5d3700; }
+    .phase-review    { background: #f3ecf8; color: #32005e; }
+
+    /* ── Phase detail box ── */
+    .phase-detail {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 0;
+      display: none;
+    }
+    .phase-detail.visible { display: block; }
+    .phase-detail h4 { font-size: 1.1rem; margin-bottom: 12px; }
+    .phase-detail ul { padding-left: 20px; }
+    .phase-detail li { margin-bottom: 6px; font-size: .93rem; color: var(--muted); }
+    .output-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      border-radius: 4px;
+      padding: 2px 10px;
+      font-size: .8rem;
+      font-family: monospace;
+      margin-top: 12px;
+    }
+
+    /* ── Lifecycle timeline ── */
+    .lifecycle { display: flex; flex-direction: column; gap: 0; }
+    .stage {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+    }
+    .stage-num {
+      width: 48px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .stage-circle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+    .stage-line {
+      flex: 1;
+      width: 2px;
+      background: var(--border);
+      margin: 4px auto 0;
+    }
+    .stage:last-child .stage-line { display: none; }
+    .stage-body {
+      flex: 1;
+      padding: 0 0 28px 16px;
+    }
+    .stage-body h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .stage-body p  { font-size: .88rem; color: var(--muted); margin-bottom: 8px; }
+    .tag-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    /* ── Collections grid ── */
+    .collection-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: box-shadow .2s;
+    }
+    .collection-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    .collection-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+    .collection-card h4 { font-size: .98rem; font-weight: 700; margin-bottom: 4px; }
+    .collection-card p  { font-size: .83rem; color: var(--muted); margin-bottom: 6px; }
+    .pill {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 2px 9px;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .pill-stable { background: var(--green-light); color: var(--green); }
+    .pill-preview { background: var(--orange-light); color: var(--orange); }
+    .pill-experimental { background: var(--purple-light); color: var(--purple); }
+
+    /* ── Quick-start steps ── */
+    .steps { display: flex; flex-direction: column; gap: 16px; }
+    .step {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0; font-size: .9rem;
+    }
+    .step-body h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .step-body p  { font-size: .9rem; color: var(--muted); }
+    .step-body code {
+      background: #f0f0f0; border-radius: 4px;
+      padding: 1px 6px; font-size: .85rem;
+    }
+
+    /* ── Info box ── */
+    .info-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: .93rem;
+    }
+    .info-box strong { color: var(--accent-dark); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: .85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="badge">Microsoft ISE · Shell Workshop · July 2026</div>
+  <h1>What is HVE?</h1>
+  <p>Hyper Velocity Engineering — a structured, AI-assisted approach to building software faster and with greater confidence.</p>
+  <div class="cta-group">
+    <a class="btn btn-white" href="https://microsoft.github.io/hve-core" target="_blank">HVE Core Docs</a>
+    <a class="btn btn-outline" href="https://amiedd.github.io/HVE-Detective" target="_blank">Agent Directory</a>
+  </div>
+</div>
+
+<!-- ── TABS ── -->
+<nav class="tabs" role="tablist">
+  <button class="tab active" onclick="show('overview',   this)">Overview</button>
+  <button class="tab"        onclick="show('rpi',        this)">RPI Workflow</button>
+  <button class="tab"        onclick="show('lifecycle',  this)">Project Lifecycle</button>
+  <button class="tab"        onclick="show('collections',this)">Collections</button>
+  <button class="tab"        onclick="show('start',      this)">Get Started</button>
+</nav>
+
+<!-- ══════════════════════════════ OVERVIEW ══════════════════════════════ -->
+<section id="overview" class="panel active">
+  <div class="section-title">HVE — Hyper Velocity Engineering</div>
+  <p class="section-sub">A complete framework that puts AI agents, structured workflows, and reusable assets into your editor.</p>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Move Faster</h3>
+      <p>Shared guidance and reusable assets eliminate repetitive setup. Go from idea to shipped solution without reinventing the wheel each time.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>AI Across the Lifecycle</h3>
+      <p>Specialised AI agents handle each project phase — discovery, planning, coding, review, and delivery — rather than one generic prompt.</p>
+    </div>
+    <div class="card">
+      <div class="icon">✅</div>
+      <h3>Verified, Not Guessed</h3>
+      <p>The RPI workflow stops AI from hallucinating. Research comes first; code comes last. Every decision traces to evidence.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧩</div>
+      <h3>HVE Core Extension</h3>
+      <p>All agents, prompts, and skills live in one VS Code extension. Install it and the entire toolkit is immediately available inside GitHub Copilot.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📦</div>
+      <h3>Domain Collections</h3>
+      <p>Pre-built bundles for Azure DevOps, GitHub, Design Thinking, Security, Coding Standards, Data Science, and more — over 350 artifacts total.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h3>Fully Customisable</h3>
+      <p>Every agent and instruction file is a text file you own. Tailor them to your team's standards, toolchain, and conventions.</p>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-top:32px;">
+    <strong>One sentence summary:</strong> HVE Core is a VS Code extension that gives GitHub Copilot a structured memory, a team of specialised AI agents, and a proven workflow so your whole team ships better software, faster.
+  </div>
+</section>
+
+<!-- ══════════════════════════════ RPI ══════════════════════════════ -->
+<section id="rpi" class="panel">
+  <div class="section-title">The RPI Workflow</div>
+  <p class="section-sub">Research → Plan → Implement → Review. A four-phase pipeline that turns uncertainty into validated code.</p>
+
+  <div class="info-box">
+    <strong>The core insight:</strong> AI can't tell the difference between investigating and implementing. When it knows it <em>cannot</em> implement, it stops optimising for "plausible code" and starts optimising for "verified truth."
+  </div>
+
+  <!-- Pipeline -->
+  <div class="pipeline">
+    <div class="phase phase-research" onclick="toggleDetail('d-research')">
+      <div class="phase-icon">🔬</div>
+      <div class="phase-label">Phase 1</div>
+      <div class="phase-name">Research</div>
+      <div class="phase-desc">Uncertainty → Knowledge</div>
+    </div>
+    <div class="phase-arrow">›</div>
+    <div class="phase phase-plan" onclick="toggleDetail('d-plan')">
+      <div class="phase-icon">📋</div>
+      <div class="phase-label">Phase 2</div>
+      <div class="phase-name">Plan</div>
+      <div class="phase-desc">Knowledge → Strategy</div>
+    </div>
+    <div class="phase-arrow">›</div>
+    <div class="phase phase-implement" onclick="toggleDetail('d-implement')">
+      <div class="phase-icon">⚡</div>
+      <div class="phase-label">Phase 3</div>
+      <div class="phase-name">Implement</div>
+      <div class="phase-desc">Strategy → Working Code</div>
+    </div>
+    <div class="phase-arrow">›</div>
+    <div class="phase phase-review" onclick="toggleDetail('d-review')">
+      <div class="phase-icon">✅</div>
+      <div class="phase-label">Phase 4</div>
+      <div class="phase-name">Review</div>
+      <div class="phase-desc">Working Code → Validated Code</div>
+    </div>
+  </div>
+
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px;">Click a phase to expand details.</p>
+
+  <div id="d-research" class="phase-detail">
+    <h4>🔬 Research Phase — Task Researcher agent</h4>
+    <ul>
+      <li>Investigates the codebase, external APIs, and documentation</li>
+      <li>Documents findings with evidence and source references</li>
+      <li>Produces ONE recommended approach — no hallucinated alternatives</li>
+      <li>Does <strong>not</strong> write implementation code</li>
+    </ul>
+    <span class="output-tag">Output: YYYY-MM-DD-&lt;topic&gt;-research.md</span>
+  </div>
+
+  <div id="d-plan" class="phase-detail">
+    <h4>📋 Plan Phase — Task Planner agent</h4>
+    <ul>
+      <li>Reads the research document as its primary input</li>
+      <li>Creates step-by-step task checklists with line-number references</li>
+      <li>Flags unknowns and dependencies before a single line is written</li>
+      <li>Will not proceed if the research document is missing</li>
+    </ul>
+    <span class="output-tag">Output: plan.md + details file</span>
+  </div>
+
+  <div id="d-implement" class="phase-detail">
+    <h4>⚡ Implement Phase — Task Implementor agent</h4>
+    <ul>
+      <li>Executes the plan task by task, ticking off each checkbox</li>
+      <li>Logs every file changed in a running changes log</li>
+      <li>Respects stop controls so you can review mid-flight</li>
+      <li>Stays strictly within the plan scope</li>
+    </ul>
+    <span class="output-tag">Output: working code + YYYY-MM-DD-&lt;topic&gt;-changes.md</span>
+  </div>
+
+  <div id="d-review" class="phase-detail">
+    <h4>✅ Review Phase — Task Reviewer agent</h4>
+    <ul>
+      <li>Validates the implementation against the research document and plan</li>
+      <li>Checks coding standards using your project's instruction files</li>
+      <li>Runs lint, build, and test commands</li>
+      <li>Identifies follow-up work and iteration needs</li>
+    </ul>
+    <span class="output-tag">Output: YYYY-MM-DD-&lt;topic&gt;-review.md</span>
+  </div>
+
+  <!-- Commands -->
+  <h3 style="margin-top:36px;margin-bottom:16px;">Slash Commands</h3>
+  <div class="grid grid-2">
+    <div class="card" style="padding:16px 20px;">
+      <code style="font-size:.85rem;background:#f0f0f0;padding:3px 8px;border-radius:4px;">/rpi-quick</code>
+      <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">End-to-end workflow in one command.</p>
+    </div>
+    <div class="card" style="padding:16px 20px;">
+      <code style="font-size:.85rem;background:#f0f0f0;padding:3px 8px;border-radius:4px;">/rpi-research &lt;topic&gt;</code>
+      <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">Start with the research phase only.</p>
+    </div>
+    <div class="card" style="padding:16px 20px;">
+      <code style="font-size:.85rem;background:#f0f0f0;padding:3px 8px;border-radius:4px;">/rpi-plan</code>
+      <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">Build the plan from the research document.</p>
+    </div>
+    <div class="card" style="padding:16px 20px;">
+      <code style="font-size:.85rem;background:#f0f0f0;padding:3px 8px;border-radius:4px;">/rpi-implement</code>
+      <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">Execute the plan task by task.</p>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-top:28px;">
+    <strong>Critical rule:</strong> Always use <code style="background:white;padding:1px 5px;border-radius:3px;">/clear</code> or start a new chat between phases. Each agent has different instructions — mixed context causes confusion. Research findings live in files, not chat history.
+  </div>
+</section>
+
+<!-- ══════════════════════════════ LIFECYCLE ══════════════════════════════ -->
+<section id="lifecycle" class="panel">
+  <div class="section-title">9-Stage Project Lifecycle</div>
+  <p class="section-sub">Every stage from initial setup to ongoing operations, with AI-assisted tooling at each step.</p>
+
+  <div class="lifecycle">
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">1</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Setup</h4>
+        <p>Install HVE Core, configure collections, and establish project memory.</p>
+        <div class="tag-group"><span class="tag">hve-core-installer</span><span class="tag">memory</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">2</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Discovery</h4>
+        <p>Explore the problem space, identify stakeholders, and surface security and compliance concerns early.</p>
+        <div class="tag-group"><span class="tag">task-researcher</span><span class="tag">brd-builder</span><span class="tag">dt-coach</span><span class="tag">security-planner</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">3</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Product Definition</h4>
+        <p>Write PRDs, define architecture, create ADRs, and lock down requirements before decomposition.</p>
+        <div class="tag-group"><span class="tag">prd-builder</span><span class="tag">adr-creation</span><span class="tag">product-manager-advisor</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">4</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Decomposition</h4>
+        <p>Break requirements into work items in Azure DevOps or GitHub with AI assistance.</p>
+        <div class="tag-group"><span class="tag">ado-prd-to-wit</span><span class="tag">github-backlog-manager</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">5</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Sprint Planning</h4>
+        <p>Prioritise and assign work, check capacity, and detect planning gaps.</p>
+        <div class="tag-group"><span class="tag">github-backlog-manager</span><span class="tag">agile-coach</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle" style="background:var(--orange);">6</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Implementation ← RPI lives here</h4>
+        <p>Research, plan, implement, and review using the four-phase RPI workflow with specialised agents.</p>
+        <div class="tag-group"><span class="tag">task-researcher</span><span class="tag">task-planner</span><span class="tag">task-implementor</span><span class="tag">task-reviewer</span><span class="tag">coding-standards</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">7</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Review</h4>
+        <p>Code review against functional correctness, standards, and security requirements.</p>
+        <div class="tag-group"><span class="tag">task-reviewer</span><span class="tag">code-review</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">8</div><div class="stage-line"></div></div>
+      <div class="stage-body">
+        <h4>Delivery</h4>
+        <p>Generate PR descriptions, commit messages, and handle merge and build pipelines.</p>
+        <div class="tag-group"><span class="tag">pull-request</span><span class="tag">git-commit</span><span class="tag">git-merge</span><span class="tag">ado-get-build-info</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num"><div class="stage-circle">9</div><div class="stage-line" style="display:none;"></div></div>
+      <div class="stage-body">
+        <h4>Operations</h4>
+        <p>Documentation, incident response, and ongoing monitoring and iteration.</p>
+        <div class="tag-group"><span class="tag">documentation</span><span class="tag">incident-response</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ COLLECTIONS ══════════════════════════════ -->
+<section id="collections" class="panel">
+  <div class="section-title">Domain Collections</div>
+  <p class="section-sub">Pre-built artifact bundles for common engineering domains — install only what your team needs.</p>
+
+  <div class="grid grid-2">
+
+    <div class="collection-card">
+      <div class="collection-icon">🔁</div>
+      <div>
+        <h4>HVE Core</h4>
+        <p>RPI workflow, planning, and implementation agents. The foundation of everything else.</p>
+        <span class="pill pill-stable">Stable</span>&nbsp;<small style="color:var(--muted);">78 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">🏗️</div>
+      <div>
+        <h4>Project Planning</h4>
+        <p>ADRs, BRDs, PRDs, architecture diagrams, and requirements management.</p>
+        <span class="pill pill-stable">Stable</span>&nbsp;<small style="color:var(--muted);">77 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">🧑‍💻</div>
+      <div>
+        <h4>Coding Standards</h4>
+        <p>Language-specific conventions for Python, C#, Rust, PowerShell, Bash, Terraform, and Bicep.</p>
+        <span class="pill pill-stable">Stable</span>&nbsp;<small style="color:var(--muted);">33 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">🔒</div>
+      <div>
+        <h4>Security</h4>
+        <p>Security review, STRIDE threat modelling, OWASP mapping, incident response, and RAI planning.</p>
+        <span class="pill pill-experimental">Experimental</span>&nbsp;<small style="color:var(--muted);">63 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">💡</div>
+      <div>
+        <h4>Design Thinking</h4>
+        <p>AI-enhanced coaching through all 9 Design Thinking methods — from scoping to iteration at scale.</p>
+        <span class="pill pill-preview">Preview</span>&nbsp;<small style="color:var(--muted);">24 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">📊</div>
+      <div>
+        <h4>Data Science</h4>
+        <p>Data specifications, EDA Jupyter notebooks, and Streamlit dashboard scaffolding.</p>
+        <span class="pill pill-stable">Stable</span>&nbsp;<small style="color:var(--muted);">19 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">🐙</div>
+      <div>
+        <h4>GitHub</h4>
+        <p>Issue backlog management, triage workflows, sprint planning, and PR creation.</p>
+        <span class="pill pill-stable">Stable</span>&nbsp;<small style="color:var(--muted);">15 artifacts</small>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-icon">🏢</div>
+      <div>
+        <h4>Azure DevOps</h4>
+        <p>Work item creation, build info, pull requests, sprint planning, and triage automation.</p>
+        <span class="pill pill-stable">Stable</span>&nbsp;<small style="color:var(--muted);">21 artifacts</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ GET STARTED ══════════════════════════════ -->
+<section id="start" class="panel">
+  <div class="section-title">Get Started in VS Code</div>
+  <p class="section-sub">Three things to have ready before the workshop — takes under 10 minutes.</p>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Install Visual Studio Code</h4>
+        <p>Download the latest stable build from <strong>code.visualstudio.com</strong> and run the installer for your OS.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Sign in to GitHub Copilot with Claude Opus 4.6</h4>
+        <p>You need an active GitHub Copilot licence signed in to VS Code. Open the model picker in Copilot Chat and confirm <strong>Claude Opus 4.6</strong> is selectable — this is the most commonly missed step.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Install "HVE Core - All" Extension (Pre-Release)</h4>
+        <p>Open Extensions <code>Ctrl/Cmd + Shift + X</code>, search <strong>HVE Core - All</strong>, click the arrow next to Install, and choose <strong>"Install Pre-Release Version"</strong>. Look for the card by <em>ISE HVE Essentials</em>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 style="margin:36px 0 16px;">Your first RPI task</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num" style="background:var(--green);">→</div>
+      <div class="step-body">
+        <h4>Open Copilot Chat and switch to the <em>Task Researcher</em> agent</h4>
+        <p>Type <code>/rpi-research &lt;your topic&gt;</code> and let HVE Core guide you through Research → Plan → Implement → Review.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-top:28px;">
+    <strong>Optional reading:</strong>
+    <a href="https://microsoft.github.io/hve-core" target="_blank" style="color:var(--accent-dark);">microsoft.github.io/hve-core</a> · 
+    <a href="https://amiedd.github.io/HVE-Detective" target="_blank" style="color:var(--accent-dark);">Agent &amp; Prompt Directory</a> · 
+    <a href="https://github.com/features/copilot" target="_blank" style="color:var(--accent-dark);">GitHub Copilot overview</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  Built for the Shell HVE Workshop · July 2026 &nbsp;|&nbsp;
+  <a href="https://microsoft.github.io/hve-core" target="_blank">HVE Core</a> by Microsoft ISE &nbsp;|&nbsp;
+  Raveendhar Gondesi
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    // close all phase details when switching tabs
+    document.querySelectorAll('.phase-detail').forEach(d => d.classList.remove('visible'));
+  }
+
+  function toggleDetail(id) {
+    const el = document.getElementById(id);
+    const wasVisible = el.classList.contains('visible');
+    document.querySelectorAll('.phase-detail').forEach(d => d.classList.remove('visible'));
+    if (!wasVisible) el.classList.add('visible');
+  }
+</script>
+</body>
+</html>

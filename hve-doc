@@ -1,0 +1,65 @@
+Get Ready
+Install these before the first day of the HVE Workshop at Shell (Onsite). Everything below takes only a few minutes, and having it ready means we can dive straight into the hands-on work together.
+WHERE
+Shell (WCK)
+WHEN
+27th-29th July
+BRING
+Windows or macOS laptop
+REQUIRED
+You must have the three required items below installed and working before Day 1 — without them you will not be able to take part in the hands-on portion of the workshop.
+01
+REQUIRED INSTALLS
+The three things you need
+Set these up ahead of time on the laptop you'll bring. 
+1
+Visual Studio Code
+REQUIRED
+The free code editor we'll use throughout the workshop. Install the latest stable build for your operating system.
+HOW TO INSTALL
+Download from code.visualstudio.com and run the installer for Windows, macOS, or Linux.
+2
+GitHub Copilot in VS Code — with Claude Opus 4.6
+REQUIRED
+An active GitHub Copilot license, signed in inside VS Code, with access to the Claude Opus 4.6 model. This is what powers the agents and hands-on exercises.
+3
+"HVE Core - All" VS Code Extension
+REQUIRED
+The extension that brings the HVE Core agents, prompts, and skills into your editor. We'll use it directly in the hands-on sessions. It works on both Windows and macOS, so bring whichever laptop you normally work on.
+HOW TO INSTALL
+In VS Code, open the Extensions view (Ctrl/Cmd + Shift + X), search for HVE Core - All, and install the Pre-Release version. Look for the card by ISE HVE Essentials:
+
+Look for the “HVE Core - All” card by ISE HVE Essentials.
+INSTALL THE PRE-RELEASE VERSION
+On the extension page, click the arrow next to the Install button and choose “Install Pre-Release Version”. You must install the Pre-Release build for the workshop:
+
+Click the arrow next to Install and choose “Install Pre-Release Version”.
+ALTERNATIVE
+Prefer the source? You can also get it from the microsoft/hve-core repository on GitHub.
+QUICK CHECKLIST
+
+Visual Studio Code is installed and opens on the laptop I'm bringing.
+
+I'm signed in to GitHub Copilot inside VS Code with an active license.
+
+MOST COMMONLY MISSED
+Claude Opus 4.6 is available and selectable in the Copilot Chat model picker.
+
+The "HVE Core - All" extension is installed in VS Code.
+03
+OPTIONAL READING
+If you're curious — not required
+Browse these only if you're interested. There's no pressure to read or understand any of it beforehand — we'll walk through everything about HVE Core together in the hands-on workshop.
+OVERVIEW · OPTIONAL
+HVE Core
+The home page for HVE Core — what it is and how the pieces fit together.
+microsoft.github.io/hve-core
+REFERENCE · OPTIONAL
+HVE Core Agent & Prompt Directory
+A searchable cheat sheet of the HVE Core agents and prompts you can use.
+amiedd.github.io/HVE-Detective
+BACKGROUND · OPTIONAL
+GitHub Copilot · Your AI pair programmer
+An overview of GitHub Copilot — what it does and how it works.
+github.com/features/copilot
+04 · NEED A HAND?
